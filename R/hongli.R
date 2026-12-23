@@ -221,14 +221,15 @@ gauss_legendre_2d_helper <- function(f, x, a2, b2, nodes, weights, ...)
     part1 <- 0
     part2 <- 0
     part3 <- 0
+    den <- sqrt(.rcc(0, m, m, pit, n) * .rcc(0, ll, ll, pit, n))
     for (j in 1:p) {
         w <- 1 - j/p
         part1 <- part1 + (w^2) * (n - j) *
-            ((.rcc(j, m, ll, pit, n)/.rcc(0, m, ll, pit, n))^2)
+            ((.rcc(j, m, ll, pit, n)/den)^2)
         part2 <- part2 + w^2
         part3 <- part3 + w^4
     }
-    return((part1 - part2)/part3)
+    return((part1 - part2)/sqrt(2 * part3))
 }
 
 .rcc <- function(j, m, ll, pit, n)
